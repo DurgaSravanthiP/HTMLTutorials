@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity</title>
+    <link rel="icon" href="https://th.bing.com/th/id/OIP.t2oqNL08Ns6OccmYVE20WgHaHa?w=175&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" type="image/x-icon">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            background-color: #fce7c8;
+            height: 100vh; 
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #f0a04b;
+            padding: 20px;
+            border-right: 1px solid #ccc;
+            position: fixed;
+            left: -220px;
+            top: 0;
+            height: 100%;
+            transition: left 0.3s ease;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .sidebar a:hover {
+            background-color: #ddd;
+        }
+        .menu-btn {
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 15px;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 100;
+            background-color: #f0a04b;
+            border-radius: 5px;
+        }
+        .content-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80%;
+            max-width: 600px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .content-container img {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 10px;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                left: -100%;
+            }
+        }
+        li{
+            text-align: left;
+            list-style-type: none;
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="sidebar" id="sidebar">
+        <h2>me</h2>
+        <a href="/myDailyUpdates.html" target="_main">My Daily Updates</a>
+        <a href="/toDoList.html" target="_main">To-Do List</a>
+        <a href="/timer.html" target="_main">Timer</a>
+    </div>
+    <div class="content-container">
+        <div class="card">
+            <h1>Stay Productive!</h1>
+            <p>Productivity is not about being busy; it’s about being effective. Focus on what truly matters, eliminate distractions, and set clear goals.</p>
+            <ul>
+                <li>✅ Plan your day in advance</li>
+                <li>✅ Take regular breaks to stay fresh</li>
+                <li>✅ Avoid multitasking and prioritize tasks</li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        function toggleMenu() {
+            var sidebar = document.getElementById("sidebar");
+            if (sidebar.style.left === "0px") {
+                sidebar.style.left = "-250px";
+            } else {
+                sidebar.style.left = "0px";
+            }
+        }
+    </script>
+</body>
+</html>

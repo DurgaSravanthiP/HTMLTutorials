@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+    <h2>Weather Finder</h2>
+    <input type="text" id="rollno" placeholder="Enter your roll number">
+    <button id="getdata" onclick="getdata()">Get data</button>
+    <p id="output"></p>
+
+    <script>
+        function getdata() {
+            let rollno = document.getElementById("rollno").value.trim();
+            if (!rollno) {
+                alert("Please enter a rollno name.");
+                return;
+            }
+
+            let xhr = new XMLHttpRequest();
+            let url = `http://testbench.wuaze.com/results.php?rollno=${rollno}`;
+
+            xhr.open("GET", url, true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        let data = JSON.parse(xhr.responseText);
+                        let student = data.current_condition[0];
+                        document.getElementById("output").innerHTML = 
+                            `<b>rollno:</b> ${student.rollno} <br>
+                             <b>name:</b> ${student.name.value} <br>
+                             <b>Marks:</b> ${student.marks}`;
+                    } else {
+                        document.getElementById("output").innerText = "Error fetching data.";
+                    }
+                }
+            };
+            xhr.send();
+        }
+    </script>
+</body>
+</html>

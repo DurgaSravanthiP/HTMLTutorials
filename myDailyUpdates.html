@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Daily Updates</title>
+<link rel="icon" href="https://th.bing.com/th/id/OIP.t2oqNL08Ns6OccmYVE20WgHaHa?w=175&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7" type="image/x-icon">
+
+<style>
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #fce7c8;
+}
+
+.container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+#diary-entry-date {
+    margin-bottom: 10px;
+}
+
+#diary-entry-text {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    height: 200px; 
+    resize: vertical;
+    margin-bottom: 10px;
+}
+
+#save-entry {
+    padding: 10px 20px;
+    background-color: #f0a07b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#save-entry:hover {
+    background-color: #d36c3c;
+}
+
+#diary-entries {
+    margin-top: 20px;
+}
+
+.entry {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.entry-date {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.entry-text {
+    white-space: pre-wrap; 
+}
+
+.delete-entry {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: auto; 
+    display: block; 
+    margin-top: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-entry:hover {
+    background-color: #d32f2f;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>My Daily Updates</h1>
+
+    <input type="date" id="diary-entry-date">
+    <textarea id="diary-entry-text" placeholder="Enter your diary entry here..."></textarea>
+    <button id="save-entry">Save Entry</button>
+
+    <div id="diary-entries">
+        <h2>Diary Entries:</h2>
+    </div>
+</div>
+
+<script>
+const diaryEntryDate = document.getElementById('diary-entry-date');
+const diaryEntryText = document.getElementById('diary-entry-text');
+const saveEntryButton = document.getElementById('save-entry');
+const diaryEntriesDiv = document.getElementById('diary-entries');
+
+saveEntryButton.addEventListener('click', () => {
+    const date = diaryEntryDate.value;
+    const text = diaryEntryText.value;
+
+    if (date && text) {
+        const entry = { date, text };
+        saveEntry(entry);
+        diaryEntryDate.value = ""; 
+        diaryEntryText.value = "";
+        loadEntries(); 
+    } else {
+        alert("Please select a date and enter your diary entry.");
+    }
+});
+
+function saveEntry(entry) {
+    let entries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
+    entries.push(entry);
+    localStorage.setItem('diaryEntries', JSON.stringify(entries));
+}
+
+function loadEntries() {
+    const entries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
+    diaryEntriesDiv.innerHTML = "<h2>Diary Entries:</h2>"; 
+
+    entries.forEach((entry, index) => {
+        const entryDiv = document.createElement('div');
+        entryDiv.classList.add('entry');
+        entryDiv.innerHTML = `
+            <div class="entry-date">${entry.date}</div>
+            <div class="entry-text">${entry.text}</div>
+            <button class="delete-entry" data-index="${index}">Delete</button>
+        `;
+
+        const deleteButton = entryDiv.querySelector('.delete-entry');
+        deleteButton.addEventListener('click', () => {
+            deleteEntry(index);
+        });
+
+        diaryEntriesDiv.appendChild(entryDiv);
+    });
+}
+
+function deleteEntry(index) {
+    let entries = JSON.parse(localStorage.getItem('diaryEntries')) || [];
+    entries.splice(index, 1); 
+    localStorage.setItem('diaryEntries', JSON.stringify(entries));
+    loadEntries();
+}
+loadEntries();
+</script>
+</body>
+</html>

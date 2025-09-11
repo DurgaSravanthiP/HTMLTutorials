@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Assignment 4_1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        div {
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #inputs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        #result {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <label for="arrSize">Enter No. of Array Elements:</label>
+        <input type="number" id="arrSize" min="1"><br><br>
+        <button onclick="generateInputs()">Generate</button><br><br>
+    </div>
+    <div id="inputs"></div><br>
+    <button onclick="calculateSum()">Sum of Array Elements</button>
+    <p id="result"></p>
+
+    <script>
+        function generateInputs() {
+            var arrSize = parseInt(document.getElementById("arrSize").value);
+            var inputDiv = document.getElementById("inputs");
+            inputDiv.innerHTML = "";
+            
+            for (var i = 0; i < arrSize; i++) {
+                var input = document.createElement("input");
+                input.type = "number";
+                input.className = "arrayInput";
+                input.placeholder = "Element " + (i + 1);
+                inputDiv.appendChild(input);
+            }
+        }
+
+        function calculateSum() {
+            var inputs = document.getElementsByClassName("arrayInput");
+            var sum = 0;
+            
+            for (var i = 0; i < inputs.length; i++) {
+                sum += parseInt(inputs[i].value) || 0; 
+            }
+            
+            document.getElementById("result").innerText = "Sum = " + sum;
+        }
+    </script>
+</body>
+</html>

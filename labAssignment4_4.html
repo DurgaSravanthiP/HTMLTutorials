@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Assignment 4_4</title>
+    <link rel="stylesheet" id="themeStylesheet" href="theme1.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Theme Preview Page</h1>
+        <p>This is a sample paragraph. The theme will change based on the selected option.</p>
+
+        <h3>Change Theme</h3>
+        <select id="themeSelector" onchange="switchTheme(this.value)">
+            <option value="theme1">Theme 1</option>
+            <option value="theme2">Theme 2</option>
+            <option value="theme3">Theme 3</option>
+            <option value="theme4">Theme 4</option>
+            <option value="theme5">Theme 5</option>
+        </select>
+    </div>
+
+    <script>
+        function switchTheme(themeName) {
+            document.getElementById("themeStylesheet").href = themeName + ".css";
+        }
+    </script>
+</body>
+</html>

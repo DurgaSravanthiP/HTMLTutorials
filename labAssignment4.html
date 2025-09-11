@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Assignments</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .dark-mode {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+    <script>
+        function generatePrimes() {
+            let n = parseInt(prompt("Enter the number of primes to generate:"));
+            if (isNaN(n) || n <= 0) {
+                alert("Please enter a valid positive number.");
+                return;
+            }
+            let primes = [];
+            let num = 2;
+            while (primes.length < n) {
+                let isPrime = true;
+                for (let i = 2; i * i <= num; i++) {
+                    if (num % i === 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+                if (isPrime) primes.push(num);
+                num++;
+            }
+            alert("First " + n + " prime numbers: " + primes.join(", "));
+        }
+
+        function calculateGrade() {
+            let name = prompt("Enter student name:");
+            let marks = [];
+            for (let i = 0; i < 5; i++) {
+                let mark = parseFloat(prompt("Enter marks for subject " + (i + 1) + ":"));
+                if (isNaN(mark) || mark < 0 || mark > 100) {
+                    alert("Invalid marks entered!");
+                    return;
+                }
+                marks.push(mark);
+            }
+            let total = marks.reduce((a, b) => a + b, 0);
+            let average = total / 5;
+            let grade;
+            if (average >= 90) grade = 'A';
+            else if (average >= 80) grade = 'B';
+            else if (average >= 70) grade = 'C';
+            else if (average >= 60) grade = 'D';
+            else grade = 'F';
+            alert(name + "'s Grade: " + grade);
+        }
+
+        function ageInfo() {
+            let age = parseInt(prompt("Enter your age:"));
+            if (isNaN(age) || age < 0) {
+                alert("Invalid age!");
+                return;
+            }
+            let message = "";
+            if (age < 13) message = "You are a Child.";
+            else if (age < 20) message = "You are a Teenager.";
+            else if (age < 60) message = "You are an Adult.";
+            else message = "You are a Senior Citizen.";
+            alert(message);
+        }
+
+        function sumOfArray() {
+            let numbers = prompt("Enter numbers separated by commas:").split(",").map(Number);
+            let sum = numbers.reduce((a, b) => a + b, 0);
+            alert("Sum of array elements: " + sum);
+        }
+
+        function reverseString() {
+            let str = prompt("Enter a string to reverse:");
+            if (!str) {
+                alert("Please enter a valid string.");
+                return;
+            }
+            let reversed = str.split('').reverse().join('');
+            alert("Reversed String: " + reversed);
+        }
+
+        function simpleCalculator() {
+            let num1 = parseFloat(prompt("Enter first number:"));
+            let operator = prompt("Enter operator (+, -, *, /):");
+            let num2 = parseFloat(prompt("Enter second number:"));
+            let result;
+            switch (operator) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': result = num2 !== 0 ? num1 / num2 : "Cannot divide by zero"; break;
+                default: alert("Invalid operator!"); return;
+            }
+            alert("Result: " + result);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</head>
+<body>
+    <h1 style="color:green;">Lab Assignments</h1>
+    <button onclick="generatePrimes()">Generate Prime Numbers</button>
+    <button onclick="calculateGrade()">Calculate Student Grade</button>
+    <button onclick="ageInfo()">Get Age Info</button>
+    <button onclick="sumOfArray()">Sum of Array Elements</button>
+    <button onclick="reverseString()">Reverse a String</button>
+    <button onclick="simpleCalculator()">Simple Calculator</button>
+    <button onclick="toggleTheme()">Change Theme</button>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merged Lab Assignments</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { display: none; padding: 20px; border: 1px solid #ccc; margin-top: 10px; }
+        button { margin: 5px; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Lab Assignments</h1>
+    <button onclick="showSection('lab4_1')">Sum of Array</button>
+    <button onclick="showSection('lab4_2')">Reverse String</button>
+    <button onclick="showSection('lab4_3')">Prime Numbers</button>
+    <button onclick="showSection('lab4_4')">Theme Changer</button>
+    <button onclick="showSection('lab4_5')">Age Category</button>
+    <button onclick="showSection('lab4_6')">Arithmetic Operations</button>
+    <button onclick="showSection('lab4_7')">Student Grade</button>
+
+    <div id="lab4_1" class="container">
+        <h2>Sum of Array</h2>
+        <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas">
+        <button onclick="calculateSum()">Calculate Sum</button>
+        <p id="sumResult"></p>
+    </div>
+    
+    <div id="lab4_2" class="container">
+        <h2>Reverse String</h2>
+        <input type="text" id="stringInput" placeholder="Enter a string">
+        <button onclick="reverseString()">Reverse</button>
+        <p id="reverseResult"></p>
+    </div>
+
+    <div id="lab4_3" class="container">
+        <h2>Prime Numbers</h2>
+        <input type="number" id="primeLimit" placeholder="Enter a limit">
+        <button onclick="generatePrimes()">Generate Primes</button>
+        <p id="primeResult"></p>
+    </div>
+
+    <div id="lab4_4" class="container">
+        <h2>Theme Changer</h2>
+        <button onclick="changeTheme('light')">Light Theme</button>
+        <button onclick="changeTheme('dark')">Dark Theme</button>
+    </div>
+
+    <div id="lab4_5" class="container">
+        <h2>Age Category</h2>
+        <input type="number" id="ageInput" placeholder="Enter age">
+        <button onclick="checkAgeCategory()">Check Category</button>
+        <p id="ageResult"></p>
+    </div>
+
+    <div id="lab4_6" class="container">
+        <h2>Arithmetic Operations</h2>
+        <input type="number" id="num1" placeholder="Number 1">
+        <input type="number" id="num2" placeholder="Number 2">
+        <button onclick="calculateOperation('+')">+</button>
+        <button onclick="calculateOperation('-')">-</button>
+        <button onclick="calculateOperation('*')">*</button>
+        <button onclick="calculateOperation('/')">/</button>
+        <p id="operationResult"></p>
+    </div>
+
+    <div id="lab4_7" class="container">
+        <h2>Student Grade</h2>
+        <input type="number" id="marksInput" placeholder="Enter marks">
+        <button onclick="calculateGrade()">Get Grade</button>
+        <p id="gradeResult"></p>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(section => section.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function calculateSum() {
+            let numbers = document.getElementById('arrayInput').value.split(',').map(Number);
+            document.getElementById('sumResult').textContent = 'Sum: ' + numbers.reduce((a, b) => a + b, 0);
+        }
+
+        function reverseString() {
+            let str = document.getElementById('stringInput').value;
+            document.getElementById('reverseResult').textContent = 'Reversed: ' + str.split('').reverse().join('');
+        }
+
+        function generatePrimes() {
+            let limit = parseInt(document.getElementById('primeLimit').value);
+            let primes = [];
+            for (let i = 2; i <= limit; i++) {
+                if ([...Array(i).keys()].slice(2).every(n => i % n !== 0)) primes.push(i);
+            }
+            document.getElementById('primeResult').textContent = 'Primes: ' + primes.join(', ');
+        }
+
+        function changeTheme(theme) {
+            document.body.style.backgroundColor = theme === 'dark' ? '#333' : '#fff';
+            document.body.style.color = theme === 'dark' ? '#fff' : '#000';
+        }
+
+        function checkAgeCategory() {
+            let age = parseInt(document.getElementById('ageInput').value);
+            let category = age < 18 ? 'Minor' : age < 60 ? 'Adult' : 'Senior';
+            document.getElementById('ageResult').textContent = 'Category: ' + category;
+        }
+
+        function calculateOperation(op) {
+            let num1 = parseFloat(document.getElementById('num1').value);
+            let num2 = parseFloat(document.getElementById('num2').value);
+            let result;
+            switch(op) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': result = num2 !== 0 ? num1 / num2 : 'Error: Division by zero'; break;
+            }
+            document.getElementById('operationResult').textContent = 'Result: ' + result;
+        }
+
+        function calculateGrade() {
+            let marks = parseFloat(document.getElementById('marksInput').value);
+            let grade = marks >= 90 ? 'A' : marks >= 75 ? 'B' : marks >= 50 ? 'C' : 'F';
+            document.getElementById('gradeResult').textContent = 'Grade: ' + grade;
+        }
+    </script>
+</body>
+</html> -->

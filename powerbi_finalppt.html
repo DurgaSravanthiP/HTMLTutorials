@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Segmentation and Sales Analysis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.5;
+            background-color: white;
+        }
+        .header {
+            background: linear-gradient(90deg, #1976d2, #64b5f6);
+            color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        h1 {
+            color: #1976d2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #1976d2;
+            padding-bottom: 5px;
+        }
+        h2 {
+            color: #1976d2;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        ul, ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .two-column {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .column {
+            flex: 1;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+        }
+        .team-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .team-table td, .team-table th {
+            padding: 5px;
+            border: 1px solid #ddd;
+        }
+        .team-table th {
+            background-color: #f2f2f2;
+        }
+        .highlight-box {
+            background-color: #f7f7f7;
+            border-left: 4px solid #1976d2;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .customer-segment {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .higher-spender {
+            background-color: rgba(255,112,67,0.1);
+            border-left: 4px solid #FF7043;
+        }
+        .normal-customer {
+            background-color: rgba(66,165,245,0.1);
+            border-left: 4px solid #42A5F5;
+        }
+        .insight-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .insight-table td {
+            padding: 10px;
+            vertical-align: top;
+        }
+        .insight-table .finding {
+            width: 30%;
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        @media print {
+            .page-break {
+                page-break-before: always;
+            }
+            body {
+                padding: 0.5cm;
+            }
+            h1 {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1 style="color: white; border: none; margin: 0; padding: 0;">Customer Segmentation and Sales Analysis</h1>
+    <p style="margin: 5px 0 0 0;">Marketing Analytics with Power BI | Instructor: Dr. Sri Sourya Sri Harsha Rongala</p>
+</div>
+
+<h2>Team Members</h2>
+<table class="team-table">
+    <tr>
+        <th>Name</th>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Student ID</th>
+    </tr>
+    <tr>
+        <td>R. Nafisa</td>
+        <td>AP22110010598</td>
+        <td>S. Kamal Kanth</td>
+        <td>AP22110011652</td>
+    </tr>
+    <tr>
+        <td>D. Jai Venkata Sai Pranav</td>
+        <td>AP22110011569</td>
+        <td>S. Bharadwaj Sai</td>
+        <td>AP23110010367</td>
+    </tr>
+    <tr>
+        <td>G. Leela Naga Sai Sri Saketh</td>
+        <td>AP23110010510</td>
+        <td>P. Durga Sravanthi</td>
+        <td>AP23110011597</td>
+    </tr>
+</table>
+
+<h1>Project Overview</h1>
+<p>Analysis of retail dataset using Power BI to discover customer segmentation insights and develop targeted marketing strategies.</p>
+
+<div class="two-column">
+    <div class="column">
+        <h2>Project Objectives</h2>
+        <ol>
+            <li><strong>Data Analysis:</strong> Clean, transform, and analyze the retail dataset</li>
+            <li><strong>Customer Segmentation:</strong> Identify distinct customer segments</li>
+            <li><strong>Visualization:</strong> Create intuitive multi-page dashboard</li>
+            <li><strong>Marketing Insights:</strong> Develop actionable recommendations</li>
+            <li><strong>Documentation:</strong> Create comprehensive report</li>
+        </ol>
+    </div>
+    <div class="column">
+        <h2>Dataset Overview</h2>
+        <p><strong>Key Information:</strong> Invoice details, Product information, Transaction values, Customer identifiers, Geographic data</p>
+        <p><strong>Coverage:</strong> Multiple months with thousands of transactions, primarily from UK</p>
+    </div>
+</div>
+
+<h1>Data Preparation</h1>
+<div class="two-column">
+    <div class="column">
+        <h2>Cleaning and Data Types</h2>
+        <ul>
+            <li>Renamed columns for clarity</li>
+            <li>Set proper data types:
+                <ul>
+                    <li>Text: Invoice Number, Product Code, Name, Country</li>
+                    <li>Numeric: Quantity, Customer ID, Unit Price</li>
+                    <li>Date/Time: Date</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <div class="column">
+        <h2>Additional Columns Created</h2>
+        <ul>
+            <li><strong>TotalSales</strong> = Quantity × UnitPrice</li>
+            <li><strong>Year</strong> and <strong>Month</strong> from Date</li>
+            <li><strong>MonthName</strong> for readability</li>
+            <li><strong>CustomerType</strong> = "Higher Spender" (>$100) or "Normal"</li>
+            <li><strong>DayOfWeek</strong> and <strong>Hour</strong> for temporal analysis</li>
+        </ul>
+    </div>
+</div>
+
+<div class="page-break"></div>
+
+<h1>Dashboard Structure: 4 Pages</h1>
+
+<h2>Page 1: Executive Overview</h2>
+<div class="two-column">
+    <div class="column">
+        <img src="/api/placeholder/400/220" alt="Executive Overview Dashboard"/>
+    </div>
+    <div class="column">
+        <ul>
+            <li><strong>KPI Cards:</strong> Total Quantity (5M), Total Customers (4373), Revenue (9.73M), Avg Transaction (18.17)</li>
+            <li><strong>Monthly Sales Trend:</strong> Higher in Nov-Dec, declining later</li>
+            <li><strong>Customer Type Distribution:</strong> Normal (97.1%) vs Higher Spenders (2.9%)</li>
+            <li><strong>Top 5 Products:</strong> Led by DOTCOM POSTAGE</li>
+            <li><strong>Sales by Country:</strong> UK dominates market</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Page 2: Product Analysis</h2>
+<div class="two-column">
+    <div class="column">
+        <img src="/api/placeholder/400/220" alt="Product Analysis Dashboard"/>
+    </div>
+    <div class="column">
+        <ul>
+            <li><strong>Performance by Customer Type:</strong> Different purchasing patterns between segments</li>
+            <li><strong>Sales by Month and Customer Type:</strong> Similar seasonal patterns across segments</li>
+            <li><strong>Monthly Trends:</strong> Clear seasonal peak in Nov-Dec</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Page 3: Customer Insights</h2>
+<div class="two-column">
+    <div class="column">
+        <img src="/api/placeholder/400/220" alt="Customer Insights Dashboard"/>
+    </div>
+    <div class="column">
+        <ul>
+            <li><strong>Value Contribution by Customer Type:</strong> Monthly breakdown of segment contributions</li>
+            <li><strong>Customer ID vs Total Sales:</strong> Distribution of customer spending</li>
+            <li><strong>Weekly Purchase Patterns:</strong> Thu/Tue highest sales, Sun lowest</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Page 4: Time Analysis</h2>
+<div class="two-column">
+    <div class="column">
+        <img src="/api/placeholder/400/220" alt="Time Analysis Dashboard"/>
+    </div>
+    <div class="column">
+        <ul>
+            <li><strong>Daily Sales Trend:</strong> Growth toward year end</li>
+            <li><strong>Hourly Distribution:</strong> Peak during 10am-4pm hours</li>
+            <li><strong>Sales by Day of Week:</strong> Thu/Tue highest sales days</li>
+            <li><strong>Monthly Sales:</strong> Clear Nov-Dec peak</li>
+        </ul>
+    </div>
+</div>
+
+<div class="page-break"></div>
+
+<h1>Customer Segments</h1>
+<div class="two-column">
+    <div class="column">
+        <div class="customer-segment higher-spender">
+            <h2 style="color:#FF7043;">Higher Spenders (2.9%)</h2>
+            <ul>
+                <li>Spend >$100 per transaction</li>
+                <li>Significant revenue contribution</li>
+                <li>More consistent purchasing patterns</li>
+                <li>Specific product preferences (e.g., DOTCOM POSTAGE)</li>
+            </ul>
+        </div>
+    </div>
+    <div class="column">
+        <div class="customer-segment normal-customer">
+            <h2 style="color:#42A5F5;">Normal Customers (97.1%)</h2>
+            <ul>
+                <li>Spend <$100 per transaction</li>
+                <li>Majority of customer base</li>
+                <li>Stronger seasonal patterns</li>
+                <li>Different product preferences</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<h1>Marketing Insights and Recommendations</h1>
+
+<h2>Insight 1: Seasonal Patterns</h2>
+<table class="insight-table">
+    <tr>
+        <td class="finding">Clear seasonal peaks in Nov-Dec, slower early months</td>
+        <td>
+            <ul>
+                <li>Special promotions during slow periods</li>
+                <li>Staffing/inventory preparation for peak seasons</li>
+                <li>Targeted email marketing during quiet periods</li>
+                <li>Seasonal bundles and discounts</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h2>Insight 2: Higher Spenders</h2>
+<table class="insight-table">
+    <tr>
+        <td class="finding">2.9% of customers spend significantly more per transaction</td>
+        <td>
+            <ul>
+                <li>Create loyalty program for Higher Spenders</li>
+                <li>Send personalized offers to maintain engagement</li>
+                <li>Offer exclusive products/early access</li>
+                <li>Conversion strategy for Normal → Higher Spenders</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h2>Insight 3: Product Performance</h2>
+<table class="insight-table">
+    <tr>
+        <td class="finding">Wide variation in product performance</td>
+        <td>
+            <ul>
+                <li>Marketing focus on top sellers</li>
+                <li>Bundle popular with less popular items</li>
+                <li>Review pricing strategy</li>
+                <li>Consider discontinuing underperformers</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2>Insight 4: Weekly & Daily Patterns</h2>
+<table class="insight-table">
+    <tr>
+        <td class="finding">Thursday strongest day, midday highest sales</td>
+        <td>
+            <ul>
+                <li>Optimize staffing during peak hours (10am-4pm)</li>
+                <li>Special promotions on slower days</li>
+                <li>Extended hours during peak season</li>
+                <li>Timed email campaigns</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h2>Insight 5: Geographic Concentration</h2>
+<table class="insight-table">
+    <tr>
+        <td class="finding">Most sales from UK, smaller from other countries</td>
+        <td>
+            <ul>
+                <li>Focus main marketing budget on UK</li>
+                <li>Targeted campaigns for Netherlands and Ireland</li>
+                <li>Analyze international sales barriers</li>
+                <li>Special international promotions</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<h1>Conclusion</h1>
+<ul>
+    <li>Dashboard provides valuable customer and sales insights</li>
+    <li>Customer segmentation enables targeted strategies</li>
+    <li>Temporal analysis optimizes promotion timing</li>
+    <li>Product and geographic focus areas identified</li>
+    <li>Recommendations could increase sales and customer value</li>
+</ul>
+
+<div class="highlight-box">
+    <p>The multi-page, interactive dashboard with consistent styling allows for deeper exploration of specific segments, time periods, or products as needed for future marketing decisions.</p>
+</div>
+
+<div class="header" style="margin-top: 30px; text-align: center;">
+    <h2 style="color: white; margin: 0;">Thank You</h2>
+</div>
+
+</body>
+</html>

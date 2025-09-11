@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Box Operations</title>
+    <script type="text/javascript">
+    function performOperation1() {
+    const num1 = document.getElementById("num1").value;
+    const num2 = document.getElementById("num2").value;
+    const num1Value = parseFloat(num1);
+    const num2Value = parseFloat(num2);
+    if (!isNaN(num1Value) && !isNaN(num2Value)) {
+        const sum = num1Value + num2Value;
+        alert("Result: " + sum);
+    } else {
+        alert("Please enter valid numbers.");
+    }
+}
+    function performOperation2() {
+    const num1 = document.getElementById("num1").value;
+    const num2 = document.getElementById("num2").value;
+    const num1Value = parseFloat(num1);
+    const num2Value = parseFloat(num2);
+    if (!isNaN(num1Value) && !isNaN(num2Value)) {
+        const sum = num1Value - num2Value;
+        alert("Result: " + sum);
+    } else {
+        alert("Please enter valid numbers.");
+    }
+}
+    function performOperation3() {
+    const num1 = document.getElementById("num1").value;
+    const num2 = document.getElementById("num2").value;
+    const num1Value = parseFloat(num1);
+    const num2Value = parseFloat(num2);
+    if (!isNaN(num1Value) && !isNaN(num2Value)) {
+        const sum = num1Value * num2Value;
+        alert("Result: " + sum);
+    } else {
+        alert("Please enter valid numbers.");
+    }
+}
+    function performOperation4() {
+    const num1 = document.getElementById("num1").value;
+    const num2 = document.getElementById("num2").value;
+    const num1Value = parseFloat(num1);
+    const num2Value = parseFloat(num2);
+    if (!isNaN(num1Value) && !isNaN(num2Value)) {
+        const sum = num1Value / num2Value;
+        alert("Result: " + sum);
+    } else {
+        alert("Please enter valid numbers.");
+    }
+}
+    </script>
+</head>
+<body>
+    <h1>Perform Operation on Text Boxes</h1>
+    <label for="num1">Number 1:</label>
+    <input type="text" id="num1" placeholder="enter value of first number" />
+    <br><br>
+    <label for="num2">Number 2:</label>
+    <input type="text" id="num2" placeholder="enter value of second number" />
+    <br><br>
+    <button onclick="performOperation1()">Add Numbers</button>
+    <button onclick="performOperation2()">Subtract Numbers</button>
+    button onclick="performOperation3()">Multiply Numbers</button>
+    <button onclick="performOperation4()">Division Numbers</button>
+</body>
+</html>

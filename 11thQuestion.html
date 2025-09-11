@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Registration Form</h1>
+    <div>
+        <fieldset>
+            <legend>Personal Information</legend>
+            <label>First Name: </label>
+            <input type="text">
+            <br><br>
+            <label>Last Name: </label>
+            <input type="text">
+            <br><br>
+            <label for="gender">Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female" required>
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="Other" required>
+            <label for="other">Other</label><br><br>
+            <label>Date of Birth: </label>
+            <input type="date"><br><br>
+            <label>Upload Photo: </label>
+            <input type="file">
+        </fieldset>
+    </div>
+    <div>
+        <fieldset>
+            <legend>Contact Details</legend>
+            <label>Email: </label>
+            <input type="text"><br><br>
+            <label>Phone Number: </label>
+            <input type="text"><br><br>
+            <label>Address: </label><br>
+            <textarea rows="5"></textarea><br><br>
+            <label>Country: </label>
+            <select>
+                <option>India</option>
+                <option>USA</option>
+                <option>England</option>
+            </select>
+        </fieldset>
+    </div>
+    <div>
+        <fieldset>
+            <legend>Account Preferences</legend>
+            <label>Username: </label>
+            <input type="text"><br><br>
+            <label>Password: </label>
+            <input type="password"><br><br>
+            <label>Confirm Password: </label>
+            <input type="password"><br><br>
+            <label>Subscription Preferences</label><br>
+            <input type="checkbox">Subscribe to Newsletter<br>
+            <input type="checkbox">Receive Offers
+        </fieldset>
+    </div>
+    <div>
+        <fieldset>
+            <legend>Other Information</legend>
+            <label>Favorite Color: </label>
+            <input type="color">
+            <br><br>
+            <label>Personal Website: </label>
+            <input type="text">
+            <br><br>
+            <label>Rate Us: </label>
+            <input type="range">
+            <br><br>
+            <label>Preferred Contact Time: </label>
+            <input type="time">
+        </fieldset>
+    </div>
+    <div>
+        <fieldset>
+            <legend>Submit</legend>
+            <button>Register</button>
+            <button>Reset</button>
+        </fieldset>
+    </div>
+</body>
+</html>
